@@ -440,6 +440,27 @@ function applyTextEffect(messageElem, settings) {
   }
 }
 
+function trimMessageTrailingWhitespace(messageElem) {
+  if (!messageElem) return;
+  const walker = document.createTreeWalker(messageElem, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  for (let index = textNodes.length - 1; index >= 0; index -= 1) {
+    const node = textNodes[index];
+    if (node.data.trim() === "") {
+      node.remove();
+      continue;
+    }
+    node.data = node.data.replace(/\s+$/u, "");
+    break;
+  }
+}
+
+function setMessageContent(messageElem, html) {
+  messageElem.innerHTML = html;
+  trimMessageTrailingWhitespace(messageElem);
+}
+
 function applyMessageTitleColor(message) {
   if (typeof message.titleColor === 'string' && typeof applyTitleColor === 'function') {
     applyTitleColor(message.titleColor);
@@ -533,7 +554,7 @@ var updateMessage = async (messageId, message) =>{
     clearTextTransitionClasses(messageElem);
     const contentChanged = messageElem.innerHTML !== newContent;
     if (contentChanged) skipAutoFitElements.add(messageElem);
-    messageElem.innerHTML = newContent;
+    setMessageContent(messageElem, newContent);
     applyMessageTitleColor(message);
     if (contentChanged && typeof adjustFontSizeBasedOnScroll === 'function') {
       adjustFontSizeBasedOnScroll(messageElem);
@@ -543,13 +564,13 @@ var updateMessage = async (messageId, message) =>{
     if (message.fadein === true) {
       messageElem.classList.remove('fade-in');
       messageElem.style.display = 'none';
-      messageElem.innerHTML = newContent;
+      setMessageContent(messageElem, newContent);
       applyMessageTitleColor(message);
       void messageElem.offsetWidth;
       messageElem.classList.add('fade-in');
       messageElem.style.display = 'block';
     } else {
-      messageElem.innerHTML = newContent;
+      setMessageContent(messageElem, newContent);
       applyMessageTitleColor(message);
     }
     applyTextEffect(messageElem, { effect: { enabled: false, type: 'none' } });
@@ -562,7 +583,7 @@ var updateMessage = async (messageId, message) =>{
     const hasCurrentText = messageElem.innerHTML.trim().length > 0;
 
     skipAutoFitElements.add(messageElem);
-    messageElem.innerHTML = newContent;
+    setMessageContent(messageElem, newContent);
     applyMessageTitleColor(message);
     if (typeof adjustFontSizeBasedOnScroll === 'function') {
       adjustFontSizeBasedOnScroll(messageElem);
@@ -583,7 +604,7 @@ var updateMessage = async (messageId, message) =>{
     if (token !== textAnimationToken) return;
 
     clearTextTransitionClasses(messageElem);
-    messageElem.innerHTML = newContent;
+    setMessageContent(messageElem, newContent);
     applyMessageTitleColor(message);
     localStorage.setItem('savedMessage', newContent);
 

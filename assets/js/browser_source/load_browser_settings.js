@@ -63,6 +63,9 @@ if (savedAnimationData) {
 
 if (savedMessage && savedMessage !== "undefined" && savedMessage !== "null"){
     messageDisplay.innerHTML = savedMessage;
+    if (typeof trimMessageTrailingWhitespace === "function") {
+        trimMessageTrailingWhitespace(messageDisplay);
+    }
     const fitWrapper = document.getElementById("message-transition-wrapper");
     fitWrapper?.classList.toggle("content-song", localStorage.getItem("selectedTab") === "songs");
 } else {
@@ -95,14 +98,7 @@ if (savedFontColor) {
 }
 
 if (savedBorderRadius) {
-    const radiusPx = savedBorderRadius + "px";
-    bgContainer.style.borderRadius = radiusPx;
-    const bgVideoEl = document.getElementById("bg-video");
-    if (bgVideoEl) bgVideoEl.style.borderRadius = radiusPx;
-    const bgImageEl = document.getElementById("bg-image");
-    if (bgImageEl) bgImageEl.style.borderRadius = radiusPx;
-    const bgGradientEl = document.getElementById("bg-gradient");
-    if (bgGradientEl) bgGradientEl.style.borderRadius = radiusPx;
+    bgContainer.style.borderRadius = savedBorderRadius + "px";
 }
 
 if (savedTitleColor) {

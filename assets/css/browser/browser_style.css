@@ -27,12 +27,12 @@ body{
     justify-content: center;
     align-items: center;
     position: relative;
+    overflow: hidden;
 }
 
 #bg-video,
 #bg-image,
 #bg-gradient {
-    border-radius: inherit;
     overflow: hidden;
 }
 

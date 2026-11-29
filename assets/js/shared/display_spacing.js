@@ -1,6 +1,16 @@
 const OBS_BIBLE_MESSAGE_PADDING_DEFAULT = 20;
 const OBS_BIBLE_MESSAGE_PADDING_MIN = 0;
 const OBS_BIBLE_MESSAGE_PADDING_MAX = 200;
+function removeTrailingLineBreaks(value) {
+  if (typeof value !== "string") return value;
+  return value.replace(/(?:[ \t]*(?:\r\n?|\n))+[ \t]*$/, "");
+}
+
+function removeTrailingHorizontalWhitespace(value) {
+  if (typeof value !== "string") return value;
+  return value.replace(/[ \t\f\v\u00a0]+$/u, "");
+}
+
 const OBS_BIBLE_MESSAGE_PADDING_KEYS = {
   vertical: "savedBgPaddingVertical",
   horizontal: "savedBgPaddingHorizontal"

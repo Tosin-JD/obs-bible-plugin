@@ -353,7 +353,7 @@ function createBibleVerseElement(verseObj, preferences, renderTarget = "preview"
 
   const contentElement = document.createElement("span");
   contentElement.classList.add("bible-content");
-  contentElement.textContent = verseObj.verse;
+  contentElement.textContent = removeTrailingHorizontalWhitespace(removeTrailingLineBreaks(verseObj.verse));
 
   if (renderTarget === "preview" || preferences.position === "above") {
     messageElement.appendChild(referenceElement);
