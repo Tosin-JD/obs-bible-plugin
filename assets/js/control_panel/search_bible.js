@@ -307,7 +307,7 @@ function getEffectiveBibleReferenceSpacing(spacing, lineLayout) {
 
 function createBibleVerseElement(verseObj, preferences, renderTarget = "preview") {
   const pElement = document.createElement("p");
-  pElement.classList.add("verse", "bible-verse");
+  pElement.classList.add("verse", "bible-verse", "bible-single-verse");
   pElement.id = verseObj.name.replace(/:/g, "-").replace(/\s/g, "").toLowerCase();
   pElement.dataset.ari = verseObj.ari;
 

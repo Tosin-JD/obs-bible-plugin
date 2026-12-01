@@ -674,7 +674,7 @@ button, .btn-file-upload{
   content: "";
   position: absolute;
   bottom: 0;
-  left: -10px;  
+  left: -10px;
   height: 10px;
   width: 10px;  border-bottom-right-radius: 50%;
 }
@@ -683,18 +683,18 @@ button, .btn-file-upload{
   content: "";
   position: absolute;
   bottom: 0;
-  right: -10px;  
+  right: -10px;
   height: 10px;
   width: 10px;
   border-bottom-left-radius: 50%;
-  
+
 }
 
 .settings-tab-button:first-of-type.selected-setting-tab:before{
   content: "";
   position: absolute;
   bottom: 0;
-  left: -10px;  
+  left: -10px;
   height: 10px;
   width: 10px;  border-bottom-right-radius: 50%;
   box-shadow: 5px 0px 0 0 rgba(0, 0, 0, 0);
@@ -704,7 +704,7 @@ button, .btn-file-upload{
   content: "";
   position: absolute;
   bottom: 0;
-  left: -10px;  
+  left: -10px;
   height: 10px;
   width: 10px;  border-bottom-right-radius: 50%;
   box-shadow: -5px 0px 0 0 rgba(0, 0, 0, 0);
@@ -786,6 +786,11 @@ button, .btn-file-upload{
   height: 10vh;
   border-radius: 5px;
   margin-right: 5px;
+}
+
+.bible-single-verse{
+    height: auto;
+    padding: 5px;
 }
 
 .song-chorus{
