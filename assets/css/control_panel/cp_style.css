@@ -106,6 +106,10 @@ body {
   width: 100%;
 }
 
+#bible-book-picker-button{
+    padding: 5px;
+}
+
 #bible-translation{
   font-size: 0.7em;
 }
