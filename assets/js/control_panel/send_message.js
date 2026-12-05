@@ -19,7 +19,7 @@ function processMessage(inputMessage) {
   return result;
 }
 
-function sendMessage(senderChannel, message, contentType = "text", verseAri = null){
+function sendMessage(senderChannel, message, contentType = "text", verseAri = null, options = {}){
   let fadeInCheckbox = document.getElementById("fade-in-checkbox");
 
   if (!contentType) {
@@ -29,11 +29,16 @@ function sendMessage(senderChannel, message, contentType = "text", verseAri = nu
     else contentType = "text";
   }
 
+  if (contentType === "song" && typeof sanitizeSongMarkup === "function") {
+    message = sanitizeSongMarkup(message);
+  }
+
   let messageToSend = {
     fadein: fadeInCheckbox.checked,
     messageContent: message,
     messageType: contentType,
-    contentType: contentType
+    contentType: contentType,
+    animate: options.animate !== false
   };
   window.lastSentMessageType = contentType;
   if (contentType === "bible" && verseAri) {
@@ -45,7 +50,7 @@ function sendMessage(senderChannel, message, contentType = "text", verseAri = nu
 
 document.getElementById("sendButton").addEventListener("click", () => {
   let messageInput = document.getElementById("messageInput").value;
-  const message = processMessage(messageInput);
+  const message = processMessage(removeTrailingLineBreaks(messageInput));
   sendMessage(channel, message, "text");
   historyOfText.push(message);
 });
@@ -57,7 +62,7 @@ function doc_keyUp(e) {
   // this would test for whichever key is 40 (down arrow) and the ctrl key at the same time
   if (e.ctrlKey && e.code === 'ArrowDown' && lastSavedTab === "text") {
     let messageInput = document.getElementById("messageInput").value;
-    const message = processMessage(messageInput);
+    const message = processMessage(removeTrailingLineBreaks(messageInput));
     sendMessage(channel, message, "text");
     historyOfText.push(message);
   }
@@ -72,7 +77,7 @@ function doc_spaceBarUp(e) {
   // this would test for whichever key is 40 (down arrow) and the ctrl key at the same time
   if (e.code === 'Space' && lastSavedTab === "text" && spaceBarCheckBox.checked === true) {
     let messageInput = document.getElementById("messageInput").value;
-    const message = processMessage(messageInput);
+    const message = processMessage(removeTrailingLineBreaks(messageInput));
     sendMessage(channel, message, "text");
     historyOfText.push(message);
   }
@@ -508,7 +513,7 @@ function displayBible() {
       if (clickedVerse !== verse) return;
 
       currentVerseIndex = index;
-      const message = verse.innerHTML;
+      const message = getBibleVerseOutputMessage(verse);
       sendMessage(channel, message, "bible", verse.dataset.ari);
       verse.classList.add("selected");
 
@@ -550,7 +555,7 @@ function moveToNextVerse(event){
   if(currentVerseIndex < bibleVerses.length - 1){
     currentVerseIndex++;
     const currentVerse = bibleVerses[currentVerseIndex];
-    const message = currentVerse.innerHTML;
+    const message = getBibleVerseOutputMessage(currentVerse);
     sendMessage(channel, message, "bible", currentVerse.dataset.ari);
 
     const displayVerse = document.getElementById('bible');
@@ -584,7 +589,7 @@ function moveToPreviousVerse(event){
   if(currentVerseIndex > 0){
     currentVerseIndex--;
     const currentVerse = bibleVerses[currentVerseIndex];
-    const message = currentVerse.innerHTML;
+    const message = getBibleVerseOutputMessage(currentVerse);
     sendMessage(channel, message, "bible", currentVerse.dataset.ari);
     const displayVerse = document.getElementById('bible');
     const nextVerse = bibleVerses[currentVerseIndex + 1];
